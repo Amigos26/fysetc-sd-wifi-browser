@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+*.o
+*.bin
+*.elf
+/.ota/
+/src/ota_public_key.h
+*.pem
