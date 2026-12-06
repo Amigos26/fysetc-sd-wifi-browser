@@ -51,11 +51,12 @@
 // -- WiFi --
 #define WIFI_AP_NAME        "CpapDash"   // Will append MAC suffix
 #define WIFI_CONFIG_TIMEOUT 180          // Captive portal timeout (seconds)
+#define WIFI_RECONNECT_GRACE_MS 60000UL  // Time for STA recovery before opening the portal
 
 // -- Firmware --
 #ifndef APP_VERSION
-#define APP_VERSION         "2026.1.1-statusota.11"
+#define APP_VERSION         "2026.1.1-statusota.12"
 #endif
 #ifndef OTA_RELEASE
-#define OTA_RELEASE         11
+#define OTA_RELEASE         12
 #endif

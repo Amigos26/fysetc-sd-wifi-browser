@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.1.1-statusota.12
+
+- Open the Wi-Fi setup access point after 60 seconds without reconnecting during operation. Retry the saved network when the portal times out.
+- Show the connected Wi-Fi name on the dashboard.
+
 ## 2026.1.1-statusota.11
 
 - Align the header with the dashboard content column at every viewport width.

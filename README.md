@@ -8,12 +8,14 @@ Firmware for the **FYSETC SD-WiFi v2.1 (ESP8285H16, 2 MB flash)**. It lets you b
 
 | Address | What it does |
 | --- | --- |
-| `/` and `/status` | Display the device status, open the SD root automatically, and show volume size and format. The same page includes Restart and signed OTA. |
+| `/` and `/status` | Display the device status and connected Wi-Fi name, open the SD root automatically, and show volume size and format. The same page includes Restart and signed OTA. |
 | `/files` | Browse directories and download individual files. SD errors are displayed inside the browser. |
 | `/api/status` | Return JSON with uptime, Wi-Fi status, firmware version, free heap, and the last reset reason. |
 | `/dir` and `/download` | Provide the ezShare-style HTTP file endpoints. |
 
 Use the adapter on a trusted local network. The card is opened read-only. The v2.1 board shares SPI with the host without a hardware multiplexer. The firmware checks whether the bus is busy before mounting the card, and releases it after each request. Test the adapter with the host idle before using it alongside equipment that writes continuously.
+
+If the adapter loses Wi-Fi during operation, it tries to reconnect for 60 seconds. If it is still offline, it starts the `CpapDash-XXXX` access point with Wi-Fi setup at `http://192.168.4.1`. The saved network stays in place. If the portal times out, the adapter tries that network again.
 
 ## Build and install
 

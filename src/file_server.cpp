@@ -378,19 +378,28 @@ static void handle_status_page() {
                             : reset.c_str();
     char details[520];
     snprintf(details, sizeof(details),
-             "<section class=\"card wide\"><h2>Adapter</h2><dl>"
-             "<div><dt>Wi-Fi</dt><dd>%s</dd></div>"
              "<div><dt>%s</dt><dd>%lu h %02lu min %02lu s</dd></div>"
              "<div><dt>Firmware</dt><dd><code>%s</code></dd></div>"
              "<div><dt>%s</dt><dd>%s (%s %u)</dd></div>"
              "</dl></section>",
-             connected ? (pl ? "Połączone" : "Connected") : (pl ? "Rozłączone" : "Disconnected"),
              pl ? "Czas pracy" : "Uptime",
              uptime / 3600, (uptime / 60) % 60, uptime % 60, APP_VERSION,
              pl ? "Ostatni reset" : "Last reset", reason, pl ? "kod" : "code", reset_code);
 
     String page;
     page.reserve(2700);
+    page += F("<section class=\"card wide\"><h2>Adapter</h2><dl><div><dt>Wi-Fi</dt><dd>");
+    page += connected ? UI_TEXT(locale, "Połączone", "Connected")
+                      : UI_TEXT(locale, "Rozłączone", "Disconnected");
+    if (connected) {
+        const String ssid = WiFi.SSID();
+        if (ssid.length()) {
+            page += F(" · <bdi>");
+            page += html_text(ssid);
+            page += F("</bdi>");
+        }
+    }
+    page += F("</dd></div>");
     page += details;
     page += UI_TEXT(locale,
         "<section class=\"card wide file-panel\" aria-label=\"Pliki na karcie SD\">"

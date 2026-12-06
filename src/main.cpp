@@ -34,6 +34,9 @@ static NTPClient g_ntp(g_ntp_udp, "pool.ntp.org", 0, 60000);
 static unsigned long g_last_push = 0;
 static uint8_t g_mode = OP_MODE_FILE_SERVER;
 static bool g_wifi_connected = false;
+static char g_ap_name[32];
+static unsigned long g_wifi_retry_since = 0;
+static bool g_wifi_portal_active = false;
 
 // Device serial derived from chip ID
 static char g_serial[24];
@@ -54,6 +57,35 @@ static void save_config_callback() {
     // WiFiManager doesn't parse custom HTML radio buttons, so we
     // read it from the HTTP server post-save via the web server params
     Serial.println(F("[main] WiFi config saved"));
+}
+
+static void resume_file_server() {
+    g_wifi_portal_active = false;
+    if (!WiFi.isConnected()) WiFi.reconnect();
+    g_web_server.begin();
+    g_wifi_retry_since = millis();
+}
+
+static void check_wifi_recovery() {
+    if (g_wifi_portal_active) {
+        g_wm.process();
+        if (!g_wm.getConfigPortalActive()) resume_file_server();
+        return;
+    }
+
+    if (WiFi.isConnected()) {
+        g_wifi_retry_since = millis();
+        return;
+    }
+    if (millis() - g_wifi_retry_since < WIFI_RECONNECT_GRACE_MS) return;
+
+    // Both servers listen on port 80. The config portal owns it while active.
+    Serial.println(F("[wifi] Reconnection timed out, opening config portal"));
+    g_web_server.stop();
+    g_wm.setConfigPortalBlocking(false);
+    g_wm.startConfigPortal(g_ap_name);
+    g_wifi_portal_active = g_wm.getConfigPortalActive();
+    if (!g_wifi_portal_active) resume_file_server();
 }
 
 // ---------------------------------------------------------------------------
@@ -177,13 +209,12 @@ void setup() {
     g_mode = OP_MODE_FILE_SERVER;
 
     // Generate AP name with chip ID suffix
-    char ap_name[32];
-    snprintf(ap_name, sizeof(ap_name), "%s-%04X",
+    snprintf(g_ap_name, sizeof(g_ap_name), "%s-%04X",
              WIFI_AP_NAME, (uint16_t)(ESP.getChipId() & 0xFFFF));
 
     // Try to connect
     Serial.printf("[main] [%lu] WiFi autoConnect starting...\n", millis());
-    g_wifi_connected = g_wm.autoConnect(ap_name);
+    g_wifi_connected = g_wm.autoConnect(g_ap_name);
     Serial.printf("[main] [%lu] WiFi autoConnect done (connected=%d)\n", millis(), g_wifi_connected);
 
     Serial.printf("[main] [%lu] >>> PAUSE 3s — check CPAP SD status NOW <<<\n", millis());
@@ -223,6 +254,7 @@ void setup() {
         g_web_server.begin();
     }
 
+    g_wifi_retry_since = millis();
     led_off();
 }
 
@@ -251,8 +283,8 @@ void loop() {
             delay(950);
         }
     } else {
-        // File Server mode (AP or STA)
-        g_web_server.handleClient();
+        check_wifi_recovery();
+        if (!g_wifi_portal_active) g_web_server.handleClient();
     }
 
     yield();

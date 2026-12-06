@@ -8,12 +8,14 @@ Firmware dla **FYSETC SD-WiFi v2.1 (ESP8285H16, 2 MB flash)**. Pozwala przegląd
 
 | Adres | Funkcja |
 | --- | --- |
-| `/` i `/status` | Pokazują stan adaptera i automatycznie otwierają katalog główny karty. Obok listy widać pojemność i format woluminu. Na tej samej stronie jest podpisane OTA i Restart. |
+| `/` i `/status` | Pokazują stan adaptera i nazwę połączonej sieci Wi-Fi. Automatycznie otwierają katalog główny karty i pokazują pojemność oraz format woluminu. Na tej samej stronie jest podpisane OTA i Restart. |
 | `/files` | Umożliwia przechodzenie między folderami i pobieranie plików. Błędy karty pojawiają się w panelu plików. |
 | `/api/status` | Zwraca JSON z czasem pracy, stanem Wi-Fi, wersją firmware’u, wolną pamięcią i powodem ostatniego resetu. |
 | `/dir` i `/download` | Udostępniają pliki przez HTTP zgodnie z konwencją ezShare. |
 
 Korzystaj z adaptera w zaufanej sieci lokalnej. Dostęp do karty jest tylko do odczytu. Płytka v2.1 współdzieli magistralę SPI z urządzeniem nadrzędnym, bez sprzętowego multipleksera. Firmware przed montowaniem sprawdza zajętość magistrali, a po odczycie ją zwalnia. Przetestuj adapter przy bezczynnym urządzeniu nadrzędnym, zanim użyjesz go ze sprzętem, który stale zapisuje na kartę.
+
+Po utracie Wi-Fi w trakcie pracy adapter przez 60 sekund próbuje odzyskać połączenie. Jeśli nadal jest offline, uruchamia punkt dostępowy `CpapDash-XXXX` z konfiguracją Wi-Fi pod adresem `http://192.168.4.1`. Dotychczasowa sieć pozostaje zapisana. Po wygaśnięciu portalu adapter ponownie próbuje się z nią połączyć.
 
 ## Kompilacja i instalacja
 
