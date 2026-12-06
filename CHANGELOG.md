@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.1.1-statusota.11
+
+- Align the header with the dashboard content column at every viewport width.
+
 ## 2026.1.1-statusota.10
 
 - The header shows the FYSETC product name on the left and the localized SD file server label on the right.

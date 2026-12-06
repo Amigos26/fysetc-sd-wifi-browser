@@ -58,7 +58,7 @@ static const char styles[] PROGMEM = R"CSS(
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}
 .wrap{width:min(54rem,100%);margin:auto;padding:0 clamp(1rem,5vw,3rem)}
 header{border-bottom:1px solid var(--line);background:#15201e}
-header .wrap{width:100%;padding-inline:clamp(1rem,3vw,2rem);min-height:4rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+header .wrap{min-height:4rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
 .brand{font-weight:750;letter-spacing:-.02em;color:var(--text)}.header-label{font-weight:650;color:var(--muted);text-align:right}
 a{color:var(--mint);text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 main{padding-top:2.5rem!important;padding-bottom:3rem!important}h1,h2,p{margin:0}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1;letter-spacing:-.05em}h2{font-size:.95rem}p+ p{margin-top:.8rem}

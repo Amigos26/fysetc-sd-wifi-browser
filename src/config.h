@@ -54,8 +54,8 @@
 
 // -- Firmware --
 #ifndef APP_VERSION
-#define APP_VERSION         "2026.1.1-statusota.10"
+#define APP_VERSION         "2026.1.1-statusota.11"
 #endif
 #ifndef OTA_RELEASE
-#define OTA_RELEASE         10
+#define OTA_RELEASE         11
 #endif
